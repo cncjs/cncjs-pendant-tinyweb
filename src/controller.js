@@ -29,8 +29,12 @@ if (!token) {
     }
 }
 
+// CNCjs is one level above this page: '/pendant/' => '/', '/cnc/pendant/' => '/cnc/'
+var basePath = window.location.pathname.replace(/[^\/]*\/[^\/]*$/, '');
+
 // WebSocket
 var socket = root.io.connect('', {
+    path: basePath + 'socket.io',
     query: 'token=' + token
 });
 
@@ -55,7 +59,7 @@ socket.on('error', function() {
     socket.destroy();
 
     // Redirect to login page
-    window.location = '/?continue=' + encodeURIComponent(window.location.pathname);
+    window.location = basePath + '?continue=' + encodeURIComponent(window.location.pathname);
 });
 
 socket.on('close', function() {
